@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>اجــمــل صــحــبــه ڪدة ڪدة 💖👑</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,7 @@
       margin: 0;
       padding: 0;
       font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -22,7 +23,16 @@
       overflow-x: hidden;
     }
 
-    /* شاشة الظرف */
+    /* منع تحديد الكلام على شاشة الظرف بالكامل */
+    #lockScreen,
+    #lockScreen * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
     #lockScreen {
       min-height: 100vh;
       background: radial-gradient(circle at top, #ff7aa2 0%, #e91e63 58%, #7b0b3c 100%);
@@ -44,7 +54,6 @@
       overflow: hidden;
     }
 
-    /* الغطاء المثلث العلوي للظرف */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -63,13 +72,13 @@
       transform: translateY(-30px);
     }
 
-    /* واجهة الظرف قبل الفتح */
     .envelope-front {
       position: relative;
       z-index: 3;
       text-align: center;
       padding: 24px 10px 16px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .envelope-wrap.opened .envelope-front {
@@ -103,7 +112,6 @@
       margin-top: 5px;
     }
 
-    /* الورقة اللي بتطلع بعد فتح الظرف */
     .letter-paper {
       display: none;
       position: relative;
@@ -154,6 +162,8 @@
       color: #880e4f;
       outline: none;
       margin-bottom: 12px;
+      user-select: text !important;
+      -webkit-user-select: text !important;
     }
 
     .pass-input:focus {
@@ -171,6 +181,7 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(194, 24, 91, 0.32);
+      touch-action: manipulation;
     }
 
     .error-text {
@@ -367,14 +378,14 @@
     }
   </style>
 </head>
-<body>
+<body onselectstart="return false" oncontextmenu="return false">
 
   <!-- شاشة الظرف والورقة الداخلية -->
-  <section id="lockScreen">
+  <section id="lockScreen" onselectstart="return false" oncontextmenu="return false">
     <div class="envelope-wrap" id="envelopeWrap">
       <div class="envelope-flap"></div>
 
-      <div class="envelope-front" onclick="openEnv()">
+      <div class="envelope-front" onclick="openEnv()" ontouchstart="openEnv()">
         <div class="gold-seal">💌</div>
         <div class="front-title">دوسي هنا يا صحبتي</div>
         <div class="front-sub">اضغطي لفتح الظرف ✨💖</div>
@@ -386,3 +397,38 @@
           id="passField"
           class="pass-input"
           placeholder="𝑴𝒂𝒍𝒐𝒌𝒂♡𝑴𝒆𝒓𝒐"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter') checkPass()"
+        />
+        <button type="button" class="enter-btn" onclick="checkPass()">دوسي هنا يا صحبتي</button>
+        <div id="errorMsg" class="error-text"></div>
+      </div>
+
+      <div class="pocket-bar">✨ ورقة سرية لـ 𝑴𝒂𝒍𝒐𝒌𝒂♡𝑴𝒆𝒓𝒐 ✨</div>
+    </div>
+  </section>
+
+  <!-- الصفحة الثانية -->
+  <main id="mainPage">
+    <header class="page-header">
+      <h1 class="page-title">✨ اجــمــل صــحــبــه ڪدة ڪدة 💖👑</h1>
+      <div class="counter-label">هنفضل لاخر العمر سوا 🤍✨</div>
+
+      <div class="counter-grid">
+        <div class="counter-box">
+          <div class="counter-num" id="secVal">00</div>
+          <div class="counter-unit">ثانية</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="minVal">00</div>
+          <div class="counter-unit">دقيقة</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="hrVal">00</div>
+          <div class="counter-unit">ساعة</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="dayVal">00</div>
+          <div class="counter-unit">يوم</div>
+        </div>
+      
