@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اجــمــل صــحــبــه ڪدة ڪدة 💖👑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fff0f6 0%, #ffe2ee 55%, #ffcce0 100%);
+      color: #3d1828;
+      overflow-x: hidden;
+    }
+
+    /* ================= شاشة الظرف الفخم والورقة الداخلية ================= */
+    #lockScreen {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ff7aa2 0%, #e91e63 58%, #7b0b3c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .env-scene {
+      width: 100%;
+      max-width: 375px;
+      perspective: 1300px;
+    }
+
+    .real-envelope {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      background: linear-gradient(165deg, #ffd6e6 0%, #f8a5c2 100%);
+      border: 2.5px solid #e5be53;
+      border-radius: 22px;
+      box-shadow: 0 25px 55px rgba(55, 0, 20, 0.45);
+      padding-top: 24px;
+      padding-bottom: 18px;
+      overflow: visible;
+    }
+
+    .top-flap {
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 145px;
+      background: linear-gradient(180deg, #ff9ebb 0%, #f06292 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      z-index: 5;
+      cursor: pointer;
+      filter: drop-shadow(0 5px 8px rgba(136, 14, 79, 0.22));
+    }
+
+    .real-envelope.open .top-flap {
+      transform: rotateX(175deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .seal-trigger {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      padding: 28px 18px 20px;
+      cursor: pointer;
+    }
+
+    .real-envelope.open .seal-trigger {
+      display: none;
+    }
+
+    .gold-seal {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6cc, #d4af37 72%, #8a6610);
+      border: 2px solid #fff9e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      animation: sealBeat 2.1s infinite ease-in-out;
+    }
+
+    @keyframes sealBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .seal-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: #5c0932;
+    }
+
+    .seal-sub {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #7d1145;
+      margin-top: 4px;
+    }
+
+    /* الورقة الداخلية التي تخرج من الظرف */
+    .inner-paper {
+      display: none;
+      position: relative;
+      z-index: 4;
+      width: 90%;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1.5px solid #e5be53;
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(70, 0, 28, 0.22);
+      transform: translateY(28px);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .real-envelope.open .inner-paper {
+      display: block;
+    }
+
+    .real-envelope.paper-out .inner-paper {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .front-pocket {
+      display: none;
+      position: relative;
+      z-index: 6;
+      margin: -14px 8px 0;
+      padding: 12px 14px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, #f48fb1 0%, #ec407a 100%);
+      border-top: 2px solid rgba(229, 190, 83, 0.8);
+      text-align: center;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .real-envelope.open .front-pocket {
+      display: block;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 50px;
+      border: 2px solid #f48fb1;
+      background: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: #880e4f;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .pass-input:focus {
+      border-color: #c2185b;
+      box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.14);
+    }
+
+    .enter-btn {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ec407a, #9c0d48);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.32);
+    }
+
+    .error-text {
+      color: #c62828;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-top: 10px;
+      min-height: 22px;
+    }
+
+    /* ================= الصفحة الثانية ================= */
+    #mainPage {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 26px 16px 46px;
+    }
+
+    #mainPage.show {
+      display: block;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #c2185b;
+      margin-bottom: 8px;
+    }
+
+    .counter-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #7b1fa2;
+      margin-bottom: 14px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .counter-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(194, 24, 91, 0.12);
+      border: 1px solid rgba(255, 182, 193, 0.7);
+    }
+
+    .counter-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #c2185b;
+    }
+
+    .counter-unit {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #7c4d61;
+    }
+
+    /* ركن الأغنية الرومانسي بالقرص الدوار */
+    .music-box {
+      background: linear-gradient(135deg, #fffafd, #ffeef5);
+      border-radius: 50px;
+      padding: 10px 14px;
+      margin: 22px 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(194, 24, 91, 0.16);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+    }
+
+    .vinyl-disc {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(#ff5c8a, #d4af37, #c2185b, #ff5c8a);
+      flex-shrink: 0;
+    }
+
+    .vinyl-disc img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: spin 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.spin img {
+      animation-play-state: running;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-title {
+      flex: 1;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #880e4f;
+    }
+
+    .music-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ec407a, #880e4f);
+      color: #ffffff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* الصور والكلام */
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .story-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(194, 24, 91, 0.13);
+      border: 1px solid rgba(255, 192, 203, 0.65);
+    }
+
+    .story-card img {
+      width: 100%;
+      display: block;
+    }
+
+    .story-text {
+      padding: 16px 18px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.8;
+      color: #4a1c30;
+      border-top: 2px solid #fce4ec;
+    }
+
+    /* واتساب والتوقيع */
+    .footer-area {
+      margin-top: 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .credit-text {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 24px;
+      padding: 12px 26px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.7;
+      color: #880e4f;
+      box-shadow: 0 6px 16px rgba(194, 24, 91, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الظرف والورقة الداخلية -->
+  <section id="lockScreen">
+    <div class="env-scene">
+      <div class="real-envelope" id="realEnvelope">
+        <div class="top-flap" id="topFlap"></div>
+
+        <div class="seal-trigger" id="sealTrigger">
+          <div class="gold-seal">💌</div>
+          <div class="seal-title">دوسي هنا يا صحبتي</div>
+          <div class="seal-sub">اضغطي لفتح الظرف ✨💖</div>
+        </div>
+
+        <div class="inner-paper" id="innerPaper">
+          <input
+            type="password"
+            id="passField"
+            class="pass-input"
+            placeholder="𝑴𝒂𝒍𝒐𝒌𝒂♡𝑴𝒆𝒓𝒐"
+            autocomplete="off"
+          />
+          <button type="button" id="submitPassBtn" class="enter-btn">دوسي هنا يا صحبتي</button>
+          <div id="errorMsg" class="error-text"></div>
+        </div>
+
+        <div class="front-pocket" id="frontPocket">
+          ✨ ورقة سرية لـ 𝑴𝒂𝒍𝒐𝒌𝒂♡𝑴𝒆𝒓𝒐 ✨
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الصفحة الثانية -->
+  <main id="mainPage">
+    <header class="page-header">
+      <h1 class="page-title">✨ اجــمــل صــحــبــه ڪدة ڪدة 💖👑</h1>
+      <div class="counter-label">هنفضل لاخر العمر سوا 🤍✨</div>
+
+      <div class="counter-grid">
+        <div class="counter-box">
+          <div class="counter-num" id="secVal">00</div>
+          <div class="counter-unit">ثانية</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="minVal">00</div>
+          <div class="counter-unit">دقيقة</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="hrVal">00</div>
+          <div class="counter-unit">ساعة</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="dayVal">00</div>
+          <div class="counter-unit">يوم</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="music-box">
+      <div class="vinyl-disc" id="vinylDisc">
+        <img src="IMG-20261202-WA0074.jpg" alt="صورة القرص" />
+      </div>
+      <div class="music-title">أجمل صحبة.. 𝑴𝒂𝒍𝒐𝒌𝒂♡𝑴𝒆𝒓𝒐 💖</div>
+      <button type="button" id="musicBtn" class="music-btn">▶</button>
+      <audio id="audioPlayer" src="Yassmen w Esraa 2005.mp3" loop preload="auto"></audio>
+    </section>
+
+    <section class="story-list">
+      <article class="story-card">
+        <img src="IMG-20261202-WA0074.jpg" alt="صورة 1" />
+        <p class="story-text">صديقتي هي اليد اليمنى ورفيقة دربي، والوجه الآخر للحب الذي لا يصدأ أبدًا.</p>
+      </article>
+
+      <article class="story-card">
+        <img src="IMG-20261202-WA0064.jpg" alt="صورة 2" />
+        <p class="story-text">أدعو الله أن يملأ أيامكِ بالفرح، ويبعد عنكِ كل ألم وحزن</p>
+      </article>
+
+      <article class="story-card">
+        <img src="IMG-20261201-WA0011.jpg" alt="صورة 3" />
+        <p class="story-text">• أنتِ الوحيدة القادرة على جعلِي أبتسم في ضيقي، وتستمعين لي دائمًا.</p>
+      </article>
+
+      <article class="story-card">
+        <img src="IMG-20261201-WA0014.jpg" alt="صورة 4" />
+        <p class="story-text">كلّما سألوني عنكِ وكيف اخترتك من بين الجميع لتكوني صديقتي المقربة، قلتُ لهم بكلّ ثقة</p>
+      </article>
+    </section>
+
+    <footer class="footer-area">
+      <a
+        href="https://api.whatsapp.com/send?phone=+201155852870&text=%D8%B9%D8%A7%D9%88%D8%B2%D8%A9%20%D8%B2%D9%8A%20%D8%B2%D9%88%D8%B2%D8%A9"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-btn"
+      >
+        <span>تواصل واتساب 💬💚</span>
+      </a>
+
+      <div class="credit-text">
+        من 𝑯𝒐𝒔𝒔𝒂𝒎 𝑬𝒃𝒏 𝑬𝒍 𝑳𝒖𝒙𝒐𝒓
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const realEnvelope = document.getElementById('realEnvelope');
+    const topFlap = document.getElementById('topFlap');
+    const sealTrigger = document.getElementById('sealTrigger');
+    const passField = document.getElementById('passField');
+    const submitPassBtn = document.getElementById('submitPassBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const lockScreen = document.getElementById('lock
