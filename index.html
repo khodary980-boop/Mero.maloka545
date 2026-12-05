@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اجــمــل صــحــبــه ڪدة ڪدة 💖👑</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fff0f6 0%, #ffe2ee 55%, #ffcce0 100%);
+      color: #3d1828;
+      overflow-x: hidden;
+    }
+
+    #lockScreen {
+      min-height: 100vh;
+      background: linear-gradient(150deg, #ff7aa2 0%, #e91e63 58%, #7b0b3c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 370px;
+      background: #ffd6e6;
+      border: 2.5px solid #e5be53;
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 45px rgba(55, 0, 20, 0.35);
+      text-align: center;
+    }
+
+    .open-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #ff9ebb 0%, #f06292 100%);
+      border: 2px solid #e5be53;
+      border-radius: 18px;
+      padding: 26px 14px;
+      cursor: pointer;
+      color: #5c0932;
+      box-shadow: 0 10px 20px rgba(136, 14, 79, 0.2);
+    }
+
+    .seal {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6cc, #d4af37 72%, #8a6610);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      border: 2px solid #fff9e0;
+    }
+
+    .open-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .open-sub {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #7d1145;
+    }
+
+    #paperBox {
+      display: none;
+      background: #fffdf9;
+      border: 1.5px solid #e5be53;
+      border-radius: 18px;
+      padding: 20px 15px;
+      margin-top: 8px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 50px;
+      border: 2px solid #f48fb1;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: #880e4f;
+      outline: none;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ec407a, #9c0d48);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .err-msg {
+      color: #c62828;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-top: 10px;
+      min-height: 22px;
+    }
+
+    #mainPage {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 26px 16px 46px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .title {
+      font-size: 1.72rem;
+      font-weight: 800;
+      color: #c2185b;
+      margin-bottom: 8px;
+    }
+
+    .counter-head {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #7b1fa2;
+      margin-bottom: 14px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .counter-item {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(194, 24, 91, 0.12);
+      border: 1px solid rgba(255, 182, 193, 0.7);
+    }
+
+    .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #c2185b;
+    }
+
+    .lbl {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #7c4d61;
+    }
+
+    .music-card {
+      background: linear-gradient(135deg, #fffafd, #ffeef5);
+      border-radius: 50px;
+      padding: 10px 14px;
+      margin: 22px 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(194, 24, 91, 0.16);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+    }
+
+    .disc {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(#ff5c8a, #d4af37, #c2185b, #ff5c8a);
+      flex-shrink: 0;
+    }
+
+    .disc img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: spinDisc 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .disc.spinning img {
+      animation-play-state: running;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-name {
+      flex: 1;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #880e4f;
+    }
+
+    .music-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ec407a, #880e4f);
+      color: #ffffff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(194, 24, 91, 0.13);
+      border: 1px solid rgba(255, 192, 203, 0.65);
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+    }
+
+    .card-text {
+      padding: 16px 18px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.8;
+      color: #4a1c30;
+      border-top: 2px solid #fce4ec;
+    }
+
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .sign {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 24px;
+      padding: 12px 26px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #880e4f;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="lockScreen">
+    <div class="envelope-card">
+      <button type="button" class="open-btn" id="openBtn" onclick="openEnvelope()">
+        <div class="seal">💌</div>
+        <div class="open-title">دوسي هنا يا صحبتي</div>
+        <div class="open-sub">اضغطي لفتح الظرف ✨💖</div>
+      </button>
+
+      <div id="paperBox">
+        <input
+          type="password"
+          id="passInput"
+          class="pass-input"
+          placeholder="𝑴𝒂𝒍𝒐𝒌𝒂♡𝑴𝒆𝒓𝒐"
+          autocomplete="off"
+        />
+        <button type="button" class="submit-btn" onclick="checkPassword()">دوسي هنا يا صحبتي</button>
+        <div id="errMsg" class="err-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="mainPage">
+    <header class="header">
+      <h1 class="title">✨ اجــمــل صــحــبــه ڪدة ڪدة 💖👑</h1>
+      <div class="counter-head">هنفضل لاخر العمر سوا 🤍✨</div>
+
+      <div class="counter-grid">
+        <div class="counter-item">
+          <div
